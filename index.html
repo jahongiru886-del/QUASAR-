@@ -610,8 +610,8 @@ body.noFloat #vm,body.noFloat #vs,body.noFloat #vp{display:none!important}
       <button type="button" class="ap" data-open="tr" data-k="tarjimon tarjima til ingliz rus"><i style="--a:#42a5f5;--b:#1565c0">🌐</i><span>Tarjimon</span></button>
       <button type="button" class="ap" data-open="fc" data-k="fokus vazifalar pomodoro taymer todo reja"><i style="--a:#66bb6a;--b:#2e7d32">✅</i><span>Fokus</span></button>
       <button type="button" class="ap" data-open="teach" data-k="ustoz alina ingliz rus til so'z yodlash gapirish"><i style="--a:#ff6fa8;--b:#c2185b">👩‍🏫</i><span>Ustoz Alina</span></button>
-            <button type="button" class="ap" data-open="mkt" data-k="online bozor internet dokon tovar aksiya chegirma uzum olx asaxiy texnomart"><i style="--a:#ff9800;--b:#e65100">🛒</i><span>Online bozor</span></button>
-            <button type="button" class="ap" data-open="wk" data-k="haftalik tahlil hafta faollik statistika"><i style="--a:#7c4dff;--b:#3f1dcb">📈</i><span>Haftalik tahlil</span></button>
+            <button type="button" class="ap" data-open="mkt" data-k="online bozor bitcoin kripto aksiya birja narx grafik tesla apple nvidia"><i style="--a:#00c853;--b:#00796b">💹</i><span>Online bozor</span></button>
+            <button type="button" class="ap" data-open="wk" data-k="haftalik tahlil hafta bozor bitcoin aksiya o'zgarish"><i style="--a:#7c4dff;--b:#3f1dcb">📈</i><span>Haftalik tahlil</span></button>
     </div>
     <div class="card tl-none" id="tl-none" hidden>Hech narsa topilmadi</div>
   </div>
@@ -15953,98 +15953,173 @@ ui();
 <style id="bozor-css">
 .mk h2{margin:.2em 0}.mk .sub{color:var(--sub);font-size:.85rem;margin:0 0 6px}
 .mk-g{margin:16px 0 8px;text-align:left;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
-.mk-s{display:flex;gap:8px;margin:12px 0 8px}
-.mk-s input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid var(--bd);background:rgba(0,0,0,.3);color:var(--tx);font:inherit;text-transform:none;outline:none}
-.mk-s input:focus{border-color:var(--pr)}
-.mk-ch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
-.mk-ch button{padding:7px 13px;border-radius:999px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);font:600 .8rem system-ui;text-transform:none;cursor:pointer}
-.mk-ch button:active{transform:scale(.95)}
-.mk-st{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mk-sb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.05);color:var(--tx);text-align:left;text-transform:none;cursor:pointer;font:inherit}
-.mk-sb:active{transform:scale(.97)}.mk-sb:hover{border-color:var(--pr)}
-.mk-sb i{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-style:normal;font-size:20px;background:var(--c);margin-bottom:4px}
-.mk-sb b{font-size:.92rem}.mk-sb small{color:var(--sub);font-size:.72rem;line-height:1.3}
-.mk-r{display:flex;align-items:center;gap:8px;padding:10px 12px;margin:7px 0;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.05);text-align:left}
-.mk-n{flex:1;min-width:0;overflow-wrap:anywhere}.mk-n b{display:block;font-size:.92rem}.mk-n small{color:var(--sub);font-size:.75rem}
-.mk-r .btn{padding:7px 12px;font-size:.8rem}
+.mk-tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.mk-tabs button{padding:8px 16px;border-radius:999px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);font:600 .84rem system-ui;text-transform:none;cursor:pointer}
+.mk-tabs button.on{background:var(--pr);color:#06130c;border-color:var(--pr)}
+.mk-r{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:8px 0 0;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.05);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mk-r:active{transform:scale(.99)}.mk-r.open{border-color:var(--pr);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.mk-i{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.08);font-size:18px;font-weight:700}
+.mk-n{flex:1;min-width:0}.mk-n b{display:block;font-size:.95rem}.mk-n small{color:var(--sub);font-size:.72rem}
+.mk-v{text-align:right;white-space:nowrap}.mk-v b{display:block;font-size:.93rem}.mk-v span{font-size:.8rem}
+.mk-sp{width:62px;height:26px;flex:none}
+.mk .up,.mk-up{color:#39ff88}.mk .dn,.mk-dn{color:#ff5064}.mk .fl{color:var(--sub)}
+.mk-d{padding:12px;border:1px solid var(--pr);border-top:0;border-radius:0 0 16px 16px;background:rgba(0,0,0,.25);text-align:left;font-size:.85rem;line-height:1.7}
+.mk-ch{width:100%;height:auto;display:block;margin-bottom:6px}
+.mk-ch text{fill:var(--sub);font:10px system-ui}
 .mk-sum{margin:12px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.05);text-align:left;line-height:1.65;font-size:.92rem}
-.mk-bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin:12px 0 4px;padding:0 4px}
-.mk-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.7rem;color:var(--sub)}
-.mk-bars i{display:block;width:100%;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--pr),rgba(255,255,255,.15))}
-.mk-bars div.t span{color:var(--pr);font-weight:700}
-.mk-up{color:#39ff88}.mk-dn{color:#ff5064}
-.mk-dis{margin-top:12px;font-size:.7rem;color:var(--sub);text-align:center;line-height:1.4}
+.mk-bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.82rem;text-align:left}
+.mk-bar>span:first-child{width:74px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-bar div{flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden}.mk-bar i{display:block;height:100%;border-radius:7px}
+.mk-bar b{width:62px;flex:none;text-align:right}
+.mk-ft{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;font-size:.75rem;color:var(--sub);text-align:left}
+.mk-ai{margin-top:12px;padding:14px;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.04);text-align:left;line-height:1.65;overflow-wrap:anywhere}
+.mk-ai p{margin:0 0 .7em}.mk-ai .cbh{display:none}
+.mk-dis{margin-top:10px;font-size:.7rem;color:var(--sub);text-align:center;line-height:1.4}
+.mk-warn{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,200,60,.1);color:var(--sub);font-size:.78rem;text-align:left}
 </style>
 <script id="bozor-script">
 (() => {
 const $ = id => document.getElementById(id);
-const ST = [
-  {id:"uzum", n:"Uzum Market", e:"🟣", c:"#6c2bd9", d:"Tovarlar va tez yetkazish", h:"https://uzum.uz/", u:q => "https://uzum.uz/uz/search?query=" + encodeURIComponent(q)},
-  {id:"olx", n:"OLX", e:"📢", c:"#0a7d7d", d:"E’lonlar, yangi va ishlatilgan", h:"https://www.olx.uz/", u:q => "https://www.olx.uz/list/q-" + encodeURIComponent(q.trim().replace(/\s+/g, "-")) + "/"},
-  {id:"asaxiy", n:"Asaxiy", e:"🛍️", c:"#e53935", d:"Texnika, kitob, kiyim", h:"https://asaxiy.uz/", u:q => "https://asaxiy.uz/uz/product?key=" + encodeURIComponent(q)},
-  {id:"texnomart", n:"Texnomart", e:"🔌", c:"#f9a825", d:"Maishiy texnika va elektronika", h:"https://texnomart.uz/", u:q => "https://texnomart.uz/uz/search/?q=" + encodeURIComponent(q)},
-  {id:"ali", n:"AliExpress", e:"📦", c:"#e64a19", d:"Xorijdan arzon tovarlar", h:"https://www.aliexpress.com/", u:q => "https://www.aliexpress.com/wholesale?SearchText=" + encodeURIComponent(q)},
-  {id:"temu", n:"Temu", e:"🎁", c:"#ff6d00", d:"Chegirmalar va arzon narxlar", h:"https://www.temu.com/", u:q => "https://www.temu.com/search_result.html?search_key=" + encodeURIComponent(q)}
-];
-const CH = [["📱","Telefon","smartfon"],["💻","Noutbuk","noutbuk"],["🎧","Quloqchin","quloqchin"],["👟","Kiyim-oyoq","krossovka"],["🏠","Maishiy texnika","maishiy texnika"],["🔥","Chegirma","chegirma"]];
-const DN = ["Yak","Dush","Sesh","Chor","Pay","Jum","Shan"];
-const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : d; } catch (e) { return d; } };
-const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const log = (y, s, q) => { const cut = Date.now() - 14 * 864e5; wr("bz_log", rd("bz_log", []).concat([{t:Date.now(), y, s, q:q || ""}]).filter(x => x.t > cut).slice(-600)); };
-function go(url) {
-  try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.openLink) { Telegram.WebApp.openLink(url); return; } } catch (e) {}
-  window.open(url, "_blank", "noopener");
+const CR = [["bitcoin","Bitcoin","BTC","₿"],["ethereum","Ethereum","ETH","Ξ"],["the-open-network","Toncoin","TON","💎"],["binancecoin","BNB","BNB","◆"],["solana","Solana","SOL","◎"],["ripple","XRP","XRP","✕"],["dogecoin","Dogecoin","DOGE","Ð"]];
+const SK = [["AAPL","Apple","🍎"],["TSLA","Tesla","⚡"],["NVDA","Nvidia","🟩"],["MSFT","Microsoft","🪟"],["GOOGL","Google","🔍"],["AMZN","Amazon","📦"]];
+let D = null, busy = null, ts = 0, tab = "all", openId = "";
+const fmt = n => Number(n).toLocaleString("en-US", {maximumFractionDigits: n >= 1000 ? 0 : n >= 1 ? 2 : 4}).replace(/,/g, " ");
+const pct = n => (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+const cls = n => n > 0.005 ? "up" : n < -0.005 ? "dn" : "fl";
+const p2 = n => String(n).padStart(2, "0");
+const tf = t => { const d = new Date(t); return p2(d.getDate()) + "." + p2(d.getMonth() + 1) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()); };
+function tmo(u) {
+  return new Promise((ok, no) => {
+    const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => { if (c) c.abort(); no(0); }, 9000);
+    fetch(u, c ? {signal: c.signal} : {}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { clearTimeout(t); ok(j); }).catch(() => { clearTimeout(t); no(0); });
+  });
 }
-let QV = "";
-function viewMkt() {
-  const box = $("bz-mkt"), F = rd("bz_fav", []);
-  box.innerHTML = '<div class="card nx mk"><h2>🛒 Online bozor</h2><p class="sub">Mahsulot nomini yozing va do‘konni tanlang</p>' +
-    '<div class="mk-s"><input id="mk-q" type="search" placeholder="Masalan: iPhone 15, krossovka…" autocomplete="off" value="' + esc(QV) + '"><button class="btn g" id="mk-fv" type="button" aria-label="Saqlash">⭐</button></div>' +
-    '<div class="mk-ch">' + CH.map((c, i) => '<button type="button" data-c="' + i + '">' + c[0] + ' ' + c[1] + '</button>').join("") + '</div>' +
-    '<div class="mk-g">Do‘konlar</div><div class="mk-st">' + ST.map(s => '<button type="button" class="mk-sb" data-s="' + s.id + '"><i style="--c:' + s.c + '">' + s.e + '</i><b>' + s.n + '</b><small>' + s.d + '</small></button>').join("") + '</div>' +
-    (F.length ? '<div class="mk-g">Sevimli qidiruvlar</div>' + F.map((f, i) => '<div class="mk-r"><div class="mk-n"><b>' + esc(f) + '</b></div><button class="btn g" data-u="' + i + '" type="button">Tanlash</button><button class="btn g" data-x="' + i + '" type="button" aria-label="O‘chirish">✕</button></div>').join("") : "") +
-    '<div class="mk-dis">Tugma do‘konning o‘z saytida qidiruvni ochadi. Narx va aksiyalarni do‘kon saytida ko‘rasiz.</div></div>';
-  const inp = $("mk-q");
-  inp.oninput = () => { QV = inp.value; };
-  inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); };
+function stockOf(j, m) {
+  const r = j.chart.result[0], T = r.timestamp, C = r.indicators.quote[0].close, pts = [];
+  for (let i = 0; i < T.length; i++) if (typeof C[i] === "number") pts.push({t: T[i] * 1000, v: C[i]});
+  if (pts.length < 3) throw 0;
+  return {id: m[0], name: m[1], sym: m[0], ic: m[2], kind: "st", price: pts[pts.length - 1].v, pts, ch7: (pts[pts.length - 1].v / pts[0].v - 1) * 100};
+}
+function coinOf(x, m) {
+  const p = x.sparkline_in_7d && x.sparkline_in_7d.price; if (!p || p.length < 3 || !(x.current_price > 0)) throw 0;
+  const end = Date.parse(x.last_updated) || Date.now(), n = p.length, pts = p.map((v, i) => ({t: end - (n - 1 - i) * 36e5, v}));
+  const ch7 = typeof x.price_change_percentage_7d_in_currency === "number" ? x.price_change_percentage_7d_in_currency : (p[n - 1] / p[0] - 1) * 100;
+  return {id: m[0], name: m[1], sym: m[2], ic: m[3], kind: "cr", price: x.current_price, pts, ch7, ch24: x.price_change_percentage_24h_in_currency};
+}
+async function load(force) {
+  if (busy) return busy;
+  if (D && !force && Date.now() - ts < 18e4) return D;
+  busy = (async () => {
+    const reqs = [tmo("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + CR.map(x => x[0]).join(",") + "&sparkline=true&price_change_percentage=24h,7d")]
+      .concat(SK.map(m => tmo("https://query1.finance.yahoo.com/v8/finance/chart/" + m[0] + "?range=7d&interval=1h")));
+    const R = await Promise.allSettled(reqs), items = []; let crOk = false, stOk = 0;
+    if (R[0].status === "fulfilled" && Array.isArray(R[0].value)) CR.forEach(m => { try { const x = R[0].value.find(y => y.id === m[0]); if (x) { items.push(coinOf(x, m)); crOk = true; } } catch (e) {} });
+    SK.forEach((m, i) => { const r = R[i + 1]; if (r.status === "fulfilled") { try { items.push(stockOf(r.value, m)); stOk++; } catch (e) {} } });
+    if (!items.length) throw 0;
+    D = {t: Date.now(), items, crOk, stOk}; ts = D.t;
+    try { localStorage.setItem("bz_m", JSON.stringify(D)); } catch (e) {}
+    return D;
+  })();
+  try { return await busy; } finally { busy = null; }
+}
+function lastUp(pts) {
+  for (let i = pts.length - 1; i > 0; i--) if (pts[i].v > pts[i - 1].v) return {t: pts[i].t, p: (pts[i].v / pts[i - 1].v - 1) * 100};
+  return null;
+}
+function spark(pts) {
+  const s = Math.ceil(pts.length / 40), q = pts.filter((_, i) => i % s === 0).map(x => x.v), mn = Math.min(...q), mx = Math.max(...q), r = mx - mn || 1;
+  return '<svg class="mk-sp" viewBox="0 0 90 30" aria-hidden="true"><polyline points="' + q.map((v, i) => (i / (q.length - 1) * 88 + 1).toFixed(1) + "," + (27 - (v - mn) / r * 24).toFixed(1)).join(" ") + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+function chart(x) {
+  const P = x.pts, W = 320, H = 130, L = 8, R = 8, T = 14, B = 22, mn = Math.min(...P.map(p => p.v)), mx = Math.max(...P.map(p => p.v)), r = mx - mn || 1;
+  const t0 = P[0].t, t1 = P[P.length - 1].t, X = t => L + (t - t0) / ((t1 - t0) || 1) * (W - L - R), Y = v => T + (1 - (v - mn) / r) * (H - T - B);
+  const col = x.ch7 >= 0 ? "#39ff88" : "#ff5064", line = P.map(p => X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ");
+  const pk = P.reduce((a, b) => b.v > a.v ? b : a), lu = lastUp(P), lo = P.reduce((a, b) => b.v < a.v ? b : a);
+  let g = '<svg class="mk-ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + x.name + ' grafigi">';
+  g += '<polygon points="' + X(t0) + ',' + (H - B) + ' ' + line + ' ' + X(t1) + ',' + (H - B) + '" fill="' + col + '" opacity=".14"/>';
+  g += '<polyline points="' + line + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  g += '<text x="' + L + '" y="10">$' + fmt(mx) + '</text>';
+  g += '<text x="' + L + '" y="' + (H - 4) + '">' + tf(t0).slice(0, 5) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + tf(t1).slice(0, 5) + '</text>';
+  g += '<text x="' + (W / 2) + '" y="' + (H - 4) + '" text-anchor="middle">min $' + fmt(mn) + '</text>';
+  g += '<circle cx="' + X(pk.t).toFixed(1) + '" cy="' + Y(pk.v).toFixed(1) + '" r="3.5" fill="#ffd54f"/><circle cx="' + X(lo.t).toFixed(1) + '" cy="' + Y(lo.v).toFixed(1) + '" r="3" fill="#9aa5b1"/>';
+  if (lu) { const pt = P.find(p => p.t === lu.t); g += '<circle cx="' + X(pt.t).toFixed(1) + '" cy="' + Y(pt.v).toFixed(1) + '" r="4.5" fill="none" stroke="' + col + '" stroke-width="2"/>'; }
+  return g + '</svg>';
+}
+function detail(x) {
+  const lu = lastUp(x.pts), pk = x.pts.reduce((a, b) => b.v > a.v ? b : a), up = x.pts.filter((p, i) => i && p.v > x.pts[i - 1].v).length;
+  return '<div class="mk-d">' + chart(x) +
+    (lu ? '🟢 Oxirgi o‘sish: <b>' + tf(lu.t) + '</b> (<span class="mk-up">' + pct(lu.p) + '</span>)<br>' : '') +
+    '🟡 Hafta cho‘qqisi: <b>' + tf(pk.t) + '</b> · $' + fmt(pk.v) + '<br>' +
+    '📊 7 kun: <b class="' + cls(x.ch7) + '">' + pct(x.ch7) + '</b>' + (typeof x.ch24 === "number" ? ' · 24 soat: <b class="' + cls(x.ch24) + '">' + pct(x.ch24) + '</b>' : '') + '<br>' +
+    '⏱ O‘sgan davrlar: ' + up + ' / ' + (x.pts.length - 1) + ' (soatlik)</div>';
+}
+function foot(d, note, k) {
+  return '<div class="mk-ft"><span>' + (note || "Yangilandi: " + tf(d.t)) + '</span><button class="btn g" id="mk-re-' + k + '" type="button">🔄 Yangilash</button></div>' +
+    '<div class="mk-dis">Manba: CoinGecko (kripto), Yahoo Finance (aksiyalar, AQSH birjasi). Moliyaviy maslahat emas.</div>';
+}
+function warn(d) {
+  let w = ""; if (!d.crOk) w += "Kripto ma’lumoti olinmadi. "; if (d.stOk < SK.length) w += (d.stOk ? "Ba’zi" : "Barcha") + " aksiyalar ma’lumoti olinmadi (manba cheklovi yoki internet). ";
+  return w ? '<div class="mk-warn">⚠️ ' + w + '</div>' : "";
+}
+function viewMkt(box, d, note) {
+  const L = d.items.filter(x => tab === "all" || x.kind === tab);
+  let h = '<div class="card nx mk"><h2>💹 Online bozor</h2><p class="sub">Kripto va aksiyalar · oxirgi 7 kun · bosing — grafik ochiladi</p>' +
+    '<div class="mk-tabs">' + [["all","Hammasi"],["cr","Kripto"],["st","Aksiyalar"]].map(t => '<button type="button" data-t="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + '</button>').join("") + '</div>' + warn(d);
+  if (!L.length) h += '<p class="sub">Bu bo‘limda ma’lumot yo‘q</p>';
+  L.forEach(x => {
+    const lu = lastUp(x.pts);
+    h += '<div class="mk-r' + (openId === x.id ? " open" : "") + '" data-id="' + x.id + '"><div class="mk-i">' + x.ic + '</div><div class="mk-n"><b>' + x.name + '</b><small>' + x.sym + (lu ? ' · o‘sish: ' + tf(lu.t) : '') + '</small></div>' +
+      '<span class="' + cls(x.ch7) + '">' + spark(x.pts) + '</span><div class="mk-v"><b>$' + fmt(x.price) + '</b><span class="' + cls(x.ch7) + '">' + pct(x.ch7) + '</span></div></div>' + (openId === x.id ? detail(x) : "");
+  });
+  box.innerHTML = h + foot(d, note, "mkt") + '</div>';
   box.onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.c != null) { QV = CH[+b.dataset.c][2]; inp.value = QV; return; }
-    if (b.dataset.s) { const s = ST.find(x => x.id === b.dataset.s), q = inp.value.trim(); log(q ? "search" : "open", s.id, q); go(q ? s.u(q) : s.h); return; }
-    if (b.id === "mk-fv") { const q = inp.value.trim(); if (!q) { inp.focus(); return; } const f = rd("bz_fav", []).filter(x => x.toLowerCase() !== q.toLowerCase()); f.unshift(q); wr("bz_fav", f.slice(0, 12)); QV = q; viewMkt(); return; }
-    if (b.dataset.u != null) { QV = rd("bz_fav", [])[+b.dataset.u] || ""; viewMkt(); return; }
-    if (b.dataset.x != null) { const f = rd("bz_fav", []); f.splice(+b.dataset.x, 1); wr("bz_fav", f); QV = inp.value; viewMkt(); }
+    const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; viewMkt(box, d, note); return; }
+    const r = e.target.closest("[data-id]"); if (r) { openId = openId === r.dataset.id ? "" : r.dataset.id; viewMkt(box, d, note); return; }
+    if (e.target.closest("#mk-re-mkt")) show("mkt", true);
   };
 }
-function top(arr, n) {
-  const m = {}; arr.forEach(x => { m[x] = (m[x] || 0) + 1; });
-  return Object.keys(m).sort((a, b) => m[b] - m[a]).slice(0, n).map(k => [k, m[k]]);
+function viewWk(box, d, note) {
+  const L = d.items.slice().sort((a, b) => b.ch7 - a.ch7), best = L[0], worst = L[L.length - 1];
+  const avg = k => { const a = L.filter(x => x.kind === k); return a.length ? a.reduce((s, x) => s + x.ch7, 0) / a.length : null; }, ac = avg("cr"), as = avg("st");
+  const recent = d.items.map(x => ({x, u: lastUp(x.pts)})).filter(o => o.u).sort((a, b) => b.u.t - a.u.t)[0];
+  let t = '🏆 Hafta g‘olibi: <b>' + best.name + '</b> (' + pct(best.ch7) + '). ';
+  if (worst !== best) t += (worst.ch7 < 0 ? '📉 Eng ko‘p pasaygan: ' : '🐢 Eng kam o‘sgan: ') + '<b>' + worst.name + '</b> (' + pct(worst.ch7) + '). ';
+  if (ac != null) t += '<br>₿ Kripto o‘rtacha <b class="' + cls(ac) + '">' + pct(ac) + '</b>' + (ac > 3 ? " — ko‘tarilishda 🟢" : ac < -3 ? " — pasayishda 🔴" : " — barqaror 🟡") + '.';
+  if (as != null) t += '<br>📈 Aksiyalar o‘rtacha <b class="' + cls(as) + '">' + pct(as) + '</b>.';
+  if (recent) t += '<br>🕒 Eng so‘nggi o‘sish: <b>' + recent.x.name + '</b>, ' + tf(recent.u.t) + '.';
+  const mx = Math.max(...L.map(x => Math.abs(x.ch7))) || 1;
+  let h = '<div class="card nx mk"><h2>📈 Haftalik tahlil</h2><p class="sub">Oxirgi 7 kunda bozorda nimalar bo‘ldi</p>' + warn(d) + '<div class="mk-sum">' + t + '</div><div class="mk-g">7 kunlik o‘zgarish</div>';
+  L.forEach(x => { h += '<div class="mk-bar"><span>' + x.name + '</span><div><i style="width:' + Math.max(3, Math.abs(x.ch7) / mx * 100).toFixed(0) + '%;background:' + (x.ch7 >= 0 ? "#39ff88" : "#ff5064") + '"></i></div><b class="' + cls(x.ch7) + '">' + pct(x.ch7) + '</b></div>'; });
+  h += '<button class="btn" id="mk-ai-b" type="button" style="margin-top:14px">🤖 AI izohi</button><div id="mk-ai-o"></div>';
+  box.innerHTML = h + foot(d, note, "wk") + '</div>';
+  $("mk-re-wk").onclick = () => show("wk", true);
+  $("mk-ai-b").onclick = async () => {
+    const o = $("mk-ai-o"), A = window.__alpha;
+    if (!A || !A.ask) { o.innerHTML = '<div class="mk-ai">AI hozir mavjud emas.</div>'; return; }
+    o.innerHTML = '<div class="mk-ai">⏳ Tahlil qilinmoqda…</div>';
+    try {
+      const res = await A.ask([{role: "system", content: "Sen o‘zbek tilida javob beradigan moliyaviy ma’lumotlar yordamchisisan. 6-8 ta oddiy gapda tushuntir. Investitsiya maslahati berma."}, {role: "user", content: "Oxirgi 7 kunlik o‘zgarishlar: " + L.map(x => x.name + " " + pct(x.ch7)).join("; ") + ". Hafta davomida nimalar bo‘lganini tahlil qil."}]);
+      o.innerHTML = '<div class="mk-ai">' + A.md(res) + '</div>';
+    } catch (e) { o.innerHTML = '<div class="mk-ai">AI javob bera olmadi. Internet yoki serverni tekshiring.</div>'; }
+  };
 }
-function viewWk() {
-  const box = $("bz-wk"), L = rd("bz_log", []), d0 = new Date(); d0.setHours(0, 0, 0, 0);
-  const day0 = d0.getTime(), wk = L.filter(x => x.t >= day0 - 6 * 864e5), pw = L.filter(x => x.t >= day0 - 13 * 864e5 && x.t < day0 - 6 * 864e5);
-  let h = '<div class="card nx mk"><h2>📈 Haftalik tahlil</h2><p class="sub">Online bozordagi faolligingiz — oxirgi 7 kun</p>';
-  if (!wk.length) {
-    box.innerHTML = h + '<div class="mk-sum">Bu hafta hali faollik yo‘q. Online bozorda biror narsa qidirib ko‘ring — natijalar shu yerda chiqadi 🛒</div></div>';
+async function show(k, force) {
+  const box = $(k === "mkt" ? "bz-mkt" : "bz-wk");
+  box.onclick = null;
+  box.innerHTML = '<div class="card nx"><p>⏳ Yuklanmoqda…</p></div>';
+  let d = null, note = "";
+  try { d = await load(!!force); } catch (e) {
+    try { d = JSON.parse(localStorage.getItem("bz_m")); } catch (x) { d = null; }
+    if (d && d.t && Array.isArray(d.items) && d.items.length) note = "Internet yo‘q: oxirgi saqlangan ma’lumot (" + tf(d.t) + ")"; else d = null;
+  }
+  if (!d) {
+    box.innerHTML = '<div class="card nx"><p>Ma’lumotni olib bo‘lmadi 😕</p><button class="btn" id="mk-rt-' + k + '" type="button">Qayta urinish</button></div>';
+    $("mk-rt-" + k).onclick = () => show(k, true);
     return;
   }
-  const days = [0,1,2,3,4,5,6].map(i => { const st = day0 - (6 - i) * 864e5; return {l: DN[new Date(st).getDay()], n: wk.filter(x => x.t >= st && x.t < st + 864e5).length, today: i === 6}; });
-  const mx = Math.max(...days.map(x => x.n)) || 1, best = days.reduce((a, b) => b.n > a.n ? b : a);
-  const searches = wk.filter(x => x.y === "search").length, qs = wk.map(x => x.q.trim().toLowerCase()).filter(Boolean);
-  const ts = top(wk.map(x => x.s), 1)[0], sn = ts && ST.find(x => x.id === ts[0]), tq = top(qs, 3);
-  let cmp = "";
-  if (pw.length) { const d = Math.round((wk.length / pw.length - 1) * 100); cmp = d === 0 ? "O‘tgan haftadek." : '<span class="' + (d > 0 ? "mk-up" : "mk-dn") + '">' + (d > 0 ? "+" : "") + d + '%</span> o‘tgan haftaga nisbatan.'; }
-  h += '<div class="mk-sum">Bu hafta <b>' + wk.length + '</b> marta do‘kon ochdingiz, <b>' + searches + '</b> ta qidiruv qildingiz, <b>' + new Set(qs).size + '</b> xil mahsulot izladingiz. ' + cmp +
-    '<br>📅 Eng faol kun: <b>' + best.l + '</b> (' + best.n + ').' + (sn ? '<br>🏪 Eng ko‘p ochilgan do‘kon: <b>' + sn.n + '</b> (' + ts[1] + ').' : '') +
-    (tq.length ? '<br>🔎 Ko‘p izlanganlar: ' + tq.map(x => '<b>' + esc(x[0]) + '</b>').join(", ") + '.' : '') + '</div>' +
-    '<div class="mk-g">Kunlik faollik</div><div class="mk-bars">' + days.map(x => '<div' + (x.today ? ' class="t"' : '') + '><span>' + x.n + '</span><i style="height:' + Math.round(x.n / mx * 80) + '%"></i>' + x.l + '</div>').join("") + '</div>' +
-    '<button class="btn g" id="mk-clr" type="button" style="margin-top:14px">🗑️ Tarixni tozalash</button>' +
-    '<div class="mk-dis">Bu tahlil faqat shu qurilmada saqlanadi.</div></div>';
-  box.innerHTML = h;
-  $("mk-clr").onclick = () => { wr("bz_log", []); viewWk(); };
+  (k === "mkt" ? viewMkt : viewWk)(box, d, note);
 }
-$("ap-grid").addEventListener("click", e => { const b = e.target.closest(".ap"); if (!b) return; if (b.dataset.open === "mkt") viewMkt(); else if (b.dataset.open === "wk") viewWk(); });
+$("ap-grid").addEventListener("click", e => { const b = e.target.closest(".ap"); if (b && (b.dataset.open === "mkt" || b.dataset.open === "wk")) show(b.dataset.open, false); });
 })();
 </script>
 <script id="quasar-alpha-integration">
