@@ -487,9 +487,9 @@ body.noFloat #vm,body.noFloat #vs,body.noFloat #vp{display:none!important}
 <p>Hisobingizga kiring yoki yangisini yarating</p>
 <div class="tabs"><button class="tb on" id="tin">Kirish</button><button class="tb" id="tup">Ro'yxatdan o'tish</button></div>
 <div class="row2">
-<input id="nm" maxlength="24" placeholder="Nickname" autocomplete="username">
-<input id="pw" type="password" maxlength="128" placeholder="Parol" autocomplete="current-password">
-<input id="pw2" type="password" maxlength="128" placeholder="Parolni takrorlang" class="hide" autocomplete="new-password">
+<input id="nm" maxlength="20" placeholder="Nickname" autocomplete="username">
+<input id="pw" type="password" maxlength="40" placeholder="Parol" autocomplete="current-password">
+<input id="pw2" type="password" maxlength="40" placeholder="Parolni takrorlang" class="hide" autocomplete="new-password">
 <div class="err" id="err"></div>
 <button class="btn" id="in">Kirish 🚀</button></div>
 </div>
@@ -540,7 +540,7 @@ body.noFloat #vm,body.noFloat #vs,body.noFloat #vp{display:none!important}
 
 <section class="page" id="p-fx"><h1>💱 Kurs</h1><div class="card"><div class="sbar"><input id="fxa" type="text" inputmode="decimal" value="1" autocomplete="off"></div><div class="fxr"><select id="fxf"></select><button class="fxs" id="fxw" aria-label="swap">⇄</button><select id="fxt"></select></div><div class="fxo" id="fxo">…</div><div class="fxm" id="fxm">Kurs yuklanmoqda...</div></div><h3>1 birlik = soʻm <small id="fxd"></small></h3><div id="fxl"></div><p class="fxm">Bu oʻrtacha bozor kursi. Bank va ayirboshlash punktlarida kurs biroz farq qiladi.</p></section>
 <section class="page" id="p-me">
-<div class="abar"><button class="btn g" id="xacc">← Hisobdan chiqish</button></div>
+<div class="abar"><button class="btn g" id="xacc">← Orqaga</button></div>
 <div class="card me">
 <div class="av" id="av"></div>
 <h2 id="mn"></h2>
@@ -610,6 +610,8 @@ body.noFloat #vm,body.noFloat #vs,body.noFloat #vp{display:none!important}
       <button type="button" class="ap" data-open="tr" data-k="tarjimon tarjima til ingliz rus"><i style="--a:#42a5f5;--b:#1565c0">🌐</i><span>Tarjimon</span></button>
       <button type="button" class="ap" data-open="fc" data-k="fokus vazifalar pomodoro taymer todo reja"><i style="--a:#66bb6a;--b:#2e7d32">✅</i><span>Fokus</span></button>
       <button type="button" class="ap" data-open="teach" data-k="ustoz alina ingliz rus til so'z yodlash gapirish"><i style="--a:#ff6fa8;--b:#c2185b">👩‍🏫</i><span>Ustoz Alina</span></button>
+            <button type="button" class="ap" data-open="mkt" data-k="online bozor internet dokon tovar aksiya chegirma uzum olx asaxiy texnomart"><i style="--a:#ff9800;--b:#e65100">🛒</i><span>Online bozor</span></button>
+            <button type="button" class="ap" data-open="wk" data-k="haftalik tahlil hafta faollik statistika"><i style="--a:#7c4dff;--b:#3f1dcb">📈</i><span>Haftalik tahlil</span></button>
     </div>
     <div class="card tl-none" id="tl-none" hidden>Hech narsa topilmadi</div>
   </div>
@@ -630,6 +632,8 @@ body.noFloat #vm,body.noFloat #vs,body.noFloat #vp{display:none!important}
     <div class="ap-pane" data-pane="tr" hidden><div id="trn"></div></div>
     <div class="ap-pane" data-pane="fc" hidden><div id="fcs"></div></div>
     <div class="ap-pane" data-pane="teach" hidden><div id="tch"></div></div>
+    <div class="ap-pane" data-pane="mkt" hidden><div id="bz-mkt"></div></div>
+    <div class="ap-pane" data-pane="wk" hidden><div id="bz-wk"></div></div>
   </div>
 </section>
 
@@ -1208,59 +1212,43 @@ rowBind($("fll"),function(){drawFl(box)})}
 $("sf1").onclick=function(){fl="in";pf=null;cw=null;drawAcc()};
 $("sf2").onclick=function(){fl="out";pf=null;cw=null;drawAcc()};
 $("xacc").onclick=function(){tab(prevT||"home")};
-/* ---- QUASAR CLOUD AUTH ---- */
-var API_BASE="https://quasarf1.nebulacs44.workers.dev";
-var mode="in",cur="",cloudUser=null;
+/* ---- HISOB (shu qurilmada saqlanadi, parol xeshlanadi) ---- */
+var mode="in",cur="";
 function accs(){try{return JSON.parse(LS.g("accs","{}"))}catch(e){return{}}}
 function save(A){LS.s("accs",JSON.stringify(A))}
-function apiRequest(path,method,body,token){
-  var headers={"Content-Type":"application/json"};
-  if(token)headers.Authorization="Bearer "+token;
-  return fetch(API_BASE+path,{method:method,headers:headers,body:body?JSON.stringify(body):undefined,cache:"no-store"})
-    .then(function(r){return r.json().catch(function(){return {error:"Server javobi noto'g'ri"}}).then(function(data){if(!r.ok)throw new Error(data.error||"Server xatosi ("+r.status+")");return data})});
-}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function hash(p,s){var e=new TextEncoder();return crypto.subtle.importKey("raw",e.encode(p),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",salt:e.encode(s),iterations:100000,hash:"SHA-256"},k,256)}).then(hex)}
 function bump(){var A=accs();if(A[cur]){A[cur].v=views;save(A)}}
 function setMode(m){mode=m;$("tin").classList.toggle("on",m==="in");$("tup").classList.toggle("on",m==="up");$("pw2").classList.toggle("hide",m==="in");$("in").textContent=m==="in"?"Kirish 🚀":"Hisob yaratish 🚀";$("err").textContent=""}
 $("tin").onclick=function(){setMode("in")};$("tup").onclick=function(){setMode("up")};
 function enter(a){
-  cloudUser=a;cur=a.username.toLowerCase();
-  var local=accs(),old=local[cur]||{};
-  views=old.v||0;
-  $("login").classList.add("hide");$("app").classList.remove("hide");
-  $("hi").innerHTML=nm(a.username);$("mn").innerHTML="@"+nm(a.username);$("av").textContent=a.username.charAt(0).toUpperCase();
-  $("st1").textContent=views;$("st2").textContent=old.l||1;
-  $("pw").value="";$("pw2").value="";$("err").textContent="";tab("home");rnd();chips();sync();hdraw();
-}
-function authInit(){
-  var token=LS.g("quasar_token","");
-  if(!token)return;
-  apiRequest("/me","GET",null,token).then(function(data){if(data&&data.user)enter(data.user)}).catch(function(){LS.s("quasar_token","");LS.s("sess","")});
-}
+cur=a.n.toLowerCase();LS.s("sess",cur);views=a.v||0;
+$("login").classList.add("hide");$("app").classList.remove("hide");
+$("hi").innerHTML=nm(a.n);$("mn").innerHTML="@"+nm(a.n);$("av").textContent=a.n.charAt(0).toUpperCase();
+$("st1").textContent=views;$("st2").textContent=a.l||1;
+$("pw").value="";$("pw2").value="";$("err").textContent="";tab("home");rnd();chips();sync();hdraw()}
+function authInit(){var ss=LS.g("sess",""),A0=accs();if(ss&&A0[ss])enter(A0[ss])}
 $("in").onclick=function(){
-  var n=$("nm").value.trim(),p=$("pw").value,er=$("err");
-  if(!/^[A-Za-z0-9_]{3,24}$/.test(n)){er.textContent="Nickname 3-24 ta belgi: harf, raqam, _";return}
-  if(p.length<8||p.length>128){er.textContent="Parol 8-128 ta belgi bo'lishi kerak";return}
-  if(mode==="up"&&p!==$("pw2").value){er.textContent="Parollar mos kelmadi";return}
-  var btn=$("in");btn.disabled=true;er.textContent="Server bilan bog'lanmoqda...";
-  apiRequest(mode==="up"?"/register":"/login","POST",{username:n,password:p}).then(function(data){
-    if(!data.token||!data.user)throw new Error("Server sessiya qaytarmadi");
-    LS.s("quasar_token",data.token);LS.s("sess",data.user.username.toLowerCase());
-    enter(data.user);
-  }).catch(function(e){er.textContent=e.message||"Serverga ulanib bo'lmadi"}).finally(function(){btn.disabled=false});
-};
+var n=$("nm").value.trim(),p=$("pw").value,A=accs(),k=n.toLowerCase(),er=$("err");
+if(!/^[A-Za-z0-9_]{3,20}$/.test(n)){er.textContent="Nickname 3-20 ta belgi: harf, raqam, _";return}
+if(p.length<6){er.textContent="Parol kamida 6 ta belgi";return}
+var bad=function(){er.textContent="Xavfsiz (https) ulanish kerak"};
+if(mode==="up"){
+if(p!==$("pw2").value){er.textContent="Parollar mos kelmadi";return}
+if(A[k]){er.textContent="Bu nickname band";return}
+var sl=hex(crypto.getRandomValues(new Uint8Array(12)));
+hash(p,sl).then(function(x){A[k]={n:n,s:sl,h:x,v:0,l:1};save(A);enter(A[k])}).catch(bad)
+}else{
+var a=A[k];if(!a){er.textContent="Nickname yoki parol noto'g'ri";return}
+hash(p,a.s).then(function(x){if(x!==a.h){er.textContent="Nickname yoki parol noto'g'ri";return}a.l=(a.l||0)+1;save(A);enter(a)}).catch(bad)}};
 ["nm","pw","pw2"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")$("in").click()})});
 function toLogin(){$("login").classList.remove("hide");$("app").classList.add("hide")}
-function resetLocal(){
-  var token=LS.g("quasar_token","");
-  if(token)apiRequest("/logout","POST",{},token).catch(function(){});
-  LS.s("quasar_token","");LS.s("sess","");UID=null;cur="";cloudUser=null;toLogin();
-}
+function resetLocal(){UID=null;cur="";LS.s("sess","");toLogin()}
 $("out").onclick=resetLocal;
 var dtm=0;
-$("del").onclick=function(){
-  $("err").textContent="Serverdagi hisobni o'chirish funksiyasi hali qo'shilmagan. Hozircha akkauntdan chiqishingiz mumkin.";
-  if(typeof alert==="function")alert("Serverdagi hisobni o'chirish funksiyasi hali qo'shilmagan. Akkauntni almashtirish uchun 'Akkauntni almashtirish' tugmasidan foydalaning.");
-};
+$("del").onclick=function(){var b=this;
+if(!dtm){dtm=setTimeout(function(){dtm=0;b.textContent="🗑️ Hisobni o'chirish"},3000);b.textContent="⚠️ Yana bosing";return}
+clearTimeout(dtm);dtm=0;b.textContent="🗑️ Hisobni o'chirish";var A=accs();delete A[cur];save(A);resetLocal()};
 
 /* ---- TILLAR: uz kk tr ru en ---- */
 var T=[["Interfeys va maqolalar tili","Интерфейс және мақалалар тілі","Язык интерфейса и статей","Interface and article language"],["Maqola tili","Мақала тілі","Язык статей","Article language"],["Qidiruv va maqolalar tili","Іздеу және мақалалар тілі","Язык поиска и статей","Search and article language"],["Fon","Фон","Фон","Background"],["Ekran foni","Экран фоны","Фон экрана","Screen background"],["Asl fon","Түпнұсқа фон","Оригинальный фон","Original"],["Video","Бейне","Видео","Video"],["Hisobingizga kiring yoki yangisini yarating", "Аккаунтыңызға кіріңіз немесе жаңасын жасаңыз", "Войдите в аккаунт или создайте новый", "Sign in or create a new account"], ["Kirish", "Кіру", "Вход", "Sign in"], ["Ro'yxatdan o'tish", "Тіркелу", "Регистрация", "Sign up"], ["Nickname", "Никнейм", "Никнейм", "Nickname"], ["Parol", "Құпиясөз", "Пароль", "Password"], ["Parolni takrorlang", "Құпиясөзді қайталаңыз", "Повторите пароль", "Repeat password"], ["Kirish 🚀", "Кіру 🚀", "Войти 🚀", "Sign in 🚀"], ["Hisob yaratish 🚀", "Аккаунт жасау 🚀", "Создать аккаунт 🚀", "Create account 🚀"], ["Nickname 3-20 ta belgi: harf, raqam, _", "Никнейм 3-20 таңба: әріп, сан, _", "Никнейм 3-20 символов: буквы, цифры, _", "Nickname: 3-20 chars, letters, digits, _"], ["Parol kamida 6 ta belgi", "Құпиясөз кемінде 6 таңба", "Пароль минимум 6 символов", "Password: at least 6 characters"], ["Parollar mos kelmadi", "Құпиясөздер сәйкес емес", "Пароли не совпадают", "Passwords do not match"], ["Bu nickname band", "Бұл никнейм бос емес", "Этот никнейм занят", "This nickname is taken"], ["Nickname yoki parol noto'g'ri", "Никнейм немесе құпиясөз қате", "Неверный никнейм или пароль", "Wrong nickname or password"], ["Xavfsiz (https) ulanish kerak", "Қауіпсіз (https) байланыс керек", "Нужно безопасное (https) соединение", "A secure (https) connection is required"], ["Salom,", "Сәлем,", "Привет,", "Hello,"], ["So'nggi yangiliklar", "Соңғы жаңалықтар", "Последние новости", "Latest news"], ["namuna", "үлгі", "пример", "sample"], ["Kosmos tadqiqotlarida yangi bosqich", "Ғарышты зерттеудегі жаңа кезең", "Новый этап в изучении космоса", "A new stage in space research"], ["Qadimiy shahar qoldiqlari o'rganilmoqda", "Көне қала қалдықтары зерттелуде", "Изучаются остатки древнего города", "Ruins of an ancient city are being studied"], ["Sport olamidan so'nggi natijalar", "Спорт әлемінен соңғы нәтижелер", "Последние результаты из мира спорта", "Latest results from the sports world"], ["Tabiat muhofazasi bo'yicha yangi loyiha", "Табиғатты қорғау бойынша жаңа жоба", "Новый проект по охране природы", "New nature conservation project"], ["Fan · bugun", "Ғылым · бүгін", "Наука · сегодня", "Science · today"], ["Tarix · kecha", "Тарих · кеше", "История · вчера", "History · yesterday"], ["Sport · 2 kun oldin", "Спорт · 2 күн бұрын", "Спорт · 2 дня назад", "Sports · 2 days ago"], ["Tabiat · 3 kun oldin", "Табиғат · 3 күн бұрын", "Природа · 3 дня назад", "Nature · 3 days ago"], ["Tanlangan maqolalar", "Таңдаулы мақалалар", "Избранные статьи", "Featured articles"], ["O'zbekiston poytaxti", "Өзбекстан астанасы", "Столица Узбекистана", "Capital of Uzbekistan"], ["Temuriylar davlati asoschisi", "Темұрилер мемлекетінің негізін қалаушы", "Основатель государства Тимуридов", "Founder of the Timurid Empire"], ["Spoiler", "Спойлер", "Спойлер", "Spoiler"], ["bosib oching", "басып ашыңыз", "нажмите, чтобы открыть", "tap to reveal"], ["Bilasizmi? Samarqanddagi Registon maydoni uchta madrasadan iborat bo'lib, asrlar davomida ilm markazi bo'lgan.", "Білесіз бе? Самарқандтағы Регистан алаңы үш медреседен тұрады және ғасырлар бойы ғылым орталығы болған.", "Знаете ли вы? Площадь Регистан в Самарканде состоит из трёх медресе и веками была центром науки.", "Did you know? Registan Square in Samarkand has three madrasas and was a center of learning for centuries."], ["👆 Ochish uchun bosing", "👆 Ашу үшін басыңыз", "👆 Нажмите, чтобы открыть", "👆 Tap to reveal"], ["Tasodifiy maqola", "Кездейсоқ мақала", "Случайная статья", "Random article"], ["Boshqasi", "Басқасы", "Другая", "Another"], ["O'qish", "Оқу", "Читать", "Read"], ["Orqaga", "Артқа", "Назад", "Back"], ["Qidiruv", "Іздеу", "Поиск", "Search"], ["Maqola nomini yozing...", "Мақала атын жазыңыз...", "Введите название статьи...", "Type an article name..."], ["Izla", "Іздеу", "Найти", "Go"], ["Hech narsa topilmadi 😕", "Ештеңе табылмады 😕", "Ничего не найдено 😕", "Nothing found 😕"], ["Sozlamalar", "Баптаулар", "Настройки", "Settings"], ["Kosmos harakati", "Ғарыш қозғалысы", "Движение космоса", "Space motion"], ["Yulduz va sayyoralar", "Жұлдыздар мен планеталар", "Звёзды и планеты", "Stars and planets"], ["Harf o'lchami", "Қаріп өлшемі", "Размер шрифта", "Font size"], ["O'qish qulayligi", "Оқу ыңғайлылығы", "Удобство чтения", "Reading comfort"], ["Neon rang", "Неон түсі", "Неоновый цвет", "Neon color"], ["Tugma va yorug'lik", "Түйме және жарық", "Кнопки и свечение", "Buttons and glow"], ["Zum", "Зум", "Зум", "Zoom"], ["Fon yoki istalgan narsani 0.5 soniya bosib turing", "Фонды немесе кез келген затты 0.5 секунд басып ұстаңыз", "Удерживайте фон или любой объект 0.5 секунды", "Press and hold the background or anything for 0.5 seconds"], ["Til", "Тіл", "Язык", "Language"], ["Maqolalar tili", "Мақалалар тілі", "Язык статей", "Article language"], ["Hisob", "Аккаунт", "Аккаунт", "Account"], ["Bosh sahifa", "Басты бет", "Главная", "Home"], ["Kosmik tadqiqotchi", "Ғарыш зерттеушісі", "Космический исследователь", "Space explorer"], ["Ko'rilgan maqola", "Қаралған мақала", "Прочитано статей", "Articles read"], ["Kirishlar", "Кірулер", "Входы", "Logins"], ["Chiqish", "Шығу", "Выйти", "Log out"], ["Hisobni o'chirish", "Аккаунтты жою", "Удалить аккаунт", "Delete account"], ["Yana bosing", "Қайта басыңыз", "Нажмите ещё раз", "Tap again"], ["Toshkent", "Ташкент", "Ташкент", "Tashkent"], ["Amir Temur", "Әмір Темір", "Амир Темур", "Timur"], ["Samarqand", "Самарқанд", "Самарканд", "Samarkand"], ["Alisher Navoiy", "Әлішер Науаи", "Алишер Навои", "Alisher Navoi"], ["Quyosh", "Күн", "Солнце", "Sun"], ["Toshkent — O'zbekistonning poytaxti va eng yirik shahri. Markaziy Osiyoning muhim madaniy va iqtisodiy markazlaridan biri.", "Ташкент — Өзбекстанның астанасы және ең үлкен қаласы, Орталық Азияның маңызды орталықтарының бірі.", "Ташкент — столица и крупнейший город Узбекистана, один из важных центров Центральной Азии.", "Tashkent is the capital and largest city of Uzbekistan and a major center of Central Asia."], ["Amir Temur (1336–1405) — Temuriylar davlatining asoschisi va buyuk sarkarda. Poytaxti Samarqand bo'lgan.", "Әмір Темір (1336–1405) — Темұрилер мемлекетінің негізін қалаушы, ұлы қолбасшы. Астанасы Самарқанд болған.", "Амир Темур (1336–1405) — основатель государства Тимуридов и великий полководец. Столица — Самарканд.", "Timur (1336–1405) founded the Timurid Empire and was a great commander. His capital was Samarkand."], ["Samarqand — O'zbekistonning qadimiy shaharlaridan biri. Registon maydoni va Go'ri Amir maqbarasi bilan mashhur.", "Самарқанд — Өзбекстанның көне қалаларының бірі. Регистан алаңы мен Гур-Әмір кесенесімен танымал.", "Самарканд — один из древнейших городов Узбекистана. Известен площадью Регистан и мавзолеем Гур-Эмир.", "Samarkand is one of Uzbekistan's ancient cities, famous for Registan Square and the Gur-e-Amir mausoleum."], ["Alisher Navoiy (1441–1501) — buyuk o'zbek shoiri va mutafakkiri. «Xamsa» asari uning mashhur ijodidir.", "Әлішер Науаи (1441–1501) — ұлы өзбек ақыны, ойшылы. «Хамса» — оның белгілі шығармасы.", "Алишер Навои (1441–1501) — великий узбекский поэт и мыслитель. Его знаменитое произведение — «Хамса».", "Alisher Navoi (1441–1501) was a great Uzbek poet and thinker, famous for his «Khamsa»."], ["Quyosh — Quyosh sistemasining markazidagi yulduz va Yerga yorug'lik hamda issiqlik beruvchi asosiy manba.", "Күн — Күн жүйесінің орталығындағы жұлдыз, Жерге жарық пен жылу беретін негізгі көз.", "Солнце — звезда в центре Солнечной системы, главный источник света и тепла для Земли.", "The Sun is the star at the center of the Solar System and Earth's main source of light and heat."], ["Viktorina", "Викторина", "Викторина", "Quiz"], ["Reyting", "Рейтинг", "Рейтинг", "Leaderboard"], ["10 savol · 45 soniya", "10 сұрақ · 45 секунд", "10 вопросов · 45 секунд", "10 questions · 45 seconds"], ["Jami ball", "Жалпы ұпай", "Всего баллов", "Total points"], ["Eng yaxshi", "Ең жақсы", "Лучший", "Best"], ["Boshlash 🚀", "Бастау 🚀", "Начать 🚀", "Start 🚀"], ["Natija", "Нәтиже", "Результат", "Result"], ["To'g'ri javob", "Дұрыс жауап", "Верных ответов", "Correct answers"], ["Ball", "Ұпай", "Баллы", "Points"], ["Yana o'ynash 🔁", "Қайта ойнау 🔁", "Играть снова 🔁", "Play again 🔁"], ["Mahalliy reyting (faqat shu qurilma)", "Жергілікті рейтинг (тек осы құрылғы)", "Локальный рейтинг (только это устройство)", "Local ranking (this device only)"], ["Hali hech kim yo'q. Birinchi bo'ling!", "Әзірше ешкім жоқ. Бірінші болыңыз!", "Пока никого нет. Будьте первым!", "Nobody yet. Be the first!"], ["Obunachilar", "Жазылушылар", "Подписчики", "Followers"], ["Obuna bo'lish", "Жазылу", "Подписаться", "Follow"], ["Obuna bo'lingan", "Жазылғансыз", "Вы подписаны", "Following"], ["Ochiq xabar yozing...", "Ашық хабар жазыңыз...", "Напишите открытое сообщение...", "Write a public message..."], ["Yuborish", "Жіберу", "Отправить", "Send"], ["Ovoz", "Дыбыс", "Звук", "Sound"], ["Tovush effektlari", "Дыбыс әсерлері", "Звуковые эффекты", "Sound effects"], ["Quyosh sistemasidagi eng katta sayyora qaysi?", "Күн жүйесіндегі ең үлкен планета қайсы?", "Какая планета Солнечной системы самая большая?", "Which is the largest planet in the Solar System?"], ["Yorug'lik tezligi taxminan qancha (km/s)?", "Жарық жылдамдығы шамамен қанша (км/с)?", "Какова примерно скорость света (км/с)?", "About how fast is light (km/s)?"], ["Katta yoshli odam tanasida nechta suyak bor?", "Ересек адамның денесінде неше сүйек бар?", "Сколько костей у взрослого человека?", "How many bones does an adult human have?"], ["Dunyodagi eng baland tog' qaysi?", "Әлемдегі ең биік тау қайсы?", "Какая гора самая высокая в мире?", "What is the highest mountain in the world?"], ["Amir Temur davlatining poytaxti qaysi shahar edi?", "Әмір Темір мемлекетінің астанасы қай қала болды?", "Какой город был столицей государства Амира Темура?", "Which city was the capital of Timur's empire?"], ["«Xamsa» asari muallifi kim?", "«Хамса» шығармасының авторы кім?", "Кто автор «Хамсы»?", "Who wrote the «Khamsa»?"], ["Yer Quyoshdan hisoblaganda nechanchi sayyora?", "Жер Күннен санағанда нешінші планета?", "Какая по счёту от Солнца планета Земля?", "Counting from the Sun, which planet is Earth?"], ["Kimyoviy belgisi «Au» bo'lgan element qaysi?", "Химиялық белгісі «Au» элемент қайсы?", "Какой элемент имеет символ «Au»?", "Which element has the symbol «Au»?"], ["Odam Oyga birinchi marta qaysi yili qadam qo'ydi?", "Адам Айға алғаш рет қай жылы қадам басты?", "В каком году человек впервые ступил на Луну?", "In what year did humans first step on the Moon?"], ["Qora tuynukdan yorug'lik ham chiqa olmaydigan chegara nomi nima?", "Қара құрдымнан жарық та шыға алмайтын шекара қалай аталады?", "Как называется граница чёрной дыры, из-за которой не уходит даже свет?", "What is the boundary of a black hole called, beyond which even light cannot escape?"], ["Oy", "Ай", "Луна", "Moon"], ["Oy — Yerning yagona tabiiy yo'ldoshi. U Yerdan taxminan 384 000 km uzoqlikda joylashgan va okean suvlarining ko'tarilishi hamda pasayishiga ta'sir qiladi.", "Ай — Жердің жалғыз табиғи серігі. Ол Жерден шамамен 384 000 км қашықтықта орналасқан және мұхит толқындарына әсер етеді.", "Луна — единственный естественный спутник Земли. Она находится примерно в 384 000 км от нас и влияет на приливы и отливы.", "The Moon is Earth's only natural satellite. It lies about 384,000 km away and influences ocean tides."], ["Buyuk ipak yo'li", "Ұлы Жібек жолы", "Великий шёлковый путь", "Silk Road"], ["Buyuk ipak yo'li — Sharq va G'arbni bog'lagan qadimiy savdo yo'llari tizimi. Samarqand va Buxoro uning muhim shaharlari bo'lgan.", "Ұлы Жібек жолы — Шығыс пен Батысты байланыстырған көне сауда жолдарының жүйесі. Самарқан мен Бұхара оның маңызды қалалары болған.", "Великий шёлковый путь — система древних торговых путей, соединявших Восток и Запад. Самарканд и Бухара были его важными городами.", "The Silk Road was a network of ancient trade routes linking East and West. Samarkand and Bukhara were key cities along it."], ["Abdulla Qodiriy", "Абдулла Қодирий", "Абдулла Кадыри", "Abdulla Qodiriy"], ["Abdulla Qodiriy (1894–1938) — o'zbek romanchiligining asoschisi. «O'tkan kunlar» romani uning mashhur asaridir.", "Абдулла Қодирий (1894–1938) — өзбек романының негізін қалаушы. «Өткен күндер» романы — оның танымал шығармасы.", "Абдулла Кадыри (1894–1938) — основоположник узбекского романа. Его самое известное произведение — «Минувшие дни».", "Abdulla Qodiriy (1894–1938) founded the Uzbek novel. His best-known work is «Bygone Days»."], ["Hammasi", "Барлығы", "Все", "All"], ["Geografiya", "География", "География", "Geography"], ["Tarix", "Тарих", "История", "History"], ["Adabiyot", "Әдебиет", "Литература", "Literature"], ["Fan", "Ғылым", "Наука", "Science"], ["Maqola tili:", "Мақала тілі:", "Язык статей:", "Article language:"], ["Foydalanuvchi qidirish...", "Пайдаланушыны іздеу...", "Поиск пользователей...", "Search users..."], ["Direct", "Директ", "Директ", "Direct"], ["Hali xabarlar yo'q", "Әзірге хабарлар жоқ", "Сообщений пока нет", "No messages yet"], ["Hali suhbatlar yo'q", "Әзірге сөйлесулер жоқ", "Пока нет диалогов", "No chats yet"], ["Xabar yozing...", "Хабар жазыңыз...", "Напишите сообщение...", "Write a message..."], ["Sinov rejimi: xabarlar hali maxfiy emas", "Сынақ режимі: хабарлар әзірге құпия емес", "Тестовый режим: сообщения пока не конфиденциальны", "Test mode: messages are not private yet"], ["Reyting va Direct tez orada ishga tushadi", "Рейтинг пен Директ жақында іске қосылады", "Рейтинг и Директ скоро заработают", "Leaderboard and Direct are coming soon"], ["Yaratuvchi bilan bog'lanish", "Жасаушымен байланысу", "Связь с создателем", "Contact the creator"], ["To'liq ism", "Толық аты-жөні", "Полное имя", "Full name"], ["Jupiter", "Юпитер", "Юпитер", "Jupiter"], ["Saturn", "Сатурн", "Сатурн", "Saturn"], ["Neptune", "Нептун", "Нептун", "Neptune"], ["Earth", "Жер", "Земля", "Earth"], ["Everest", "Эверест", "Эверест", "Everest"], ["Elbrus", "Эльбрус", "Эльбрус", "Elbrus"], ["Mont Blanc", "Монблан", "Монблан", "Mont Blanc"], ["Samarkand", "Самарқанд", "Самарканд", "Samarkand"], ["Bukhara", "Бұхара", "Бухара", "Bukhara"], ["Tashkent", "Ташкент", "Ташкент", "Tashkent"], ["Khiva", "Хиуа", "Хива", "Khiva"], ["Navoi", "Науаи", "Навои", "Navoi"], ["Babur", "Бабыр", "Бабур", "Babur"], ["Beruni", "Бируни", "Бируни", "Beruni"], ["Ibn Sina", "Ибн Сина", "Ибн Сина", "Ibn Sina"], ["Gold", "Алтын", "Золото", "Gold"], ["Silver", "Күміс", "Серебро", "Silver"], ["Aluminium", "Алюминий", "Алюминий", "Aluminium"], ["Argon", "Аргон", "Аргон", "Argon"], ["Event horizon", "Оқиғалар көкжиегі", "Горизонт событий", "Event horizon"], ["Corona", "Тәж", "Корона", "Corona"], ["Nebula", "Тұмандық", "Туманность", "Nebula"], ["Pulsar", "Пульсар", "Пульсар", "Pulsar"], ["Foydalanuvchilarni qidirish", "Пайдаланушыларды іздеу", "Поиск пользователей", "Search users"], ["Hisobdan chiqish", "Профильді жабу", "Закрыть профиль", "Close profile"], ["Akkauntni almashtirish", "Аккаунтты ауыстыру", "Сменить аккаунт", "Switch account"], ["Obunalar", "Жазылымдар", "Подписки", "Following"], ["Aloqa", "Байланыс", "Контакты", "Contact"], ["Sizga obuna bo'lganlar", "Сізге жазылғандар", "Ваши подписчики", "Your followers"], ["Siz obuna bo'lganlar", "Сіз жазылғандар", "Ваши подписки", "People you follow"], ["Hali hech kim yo'q", "Әзірге ешкім жоқ", "Пока никого нет", "Nobody yet"], ["Quasar Claude yordamida yaratilgan", "Quasar Claude көмегімен жасалған", "Quasar создан с помощью Claude", "Quasar was built with Claude"], ["Shaxsiy bot yoki sayt yaratmoqchimisiz? Claude AI yordamchisi g'oya topish, kod yozish va xatolarni tuzatishda yordam beradi. Ilovani yuklab oling.", "Жеке бот немесе сайт жасағыңыз келе ме? Claude AI идея табуға, код жазуға және қателерді түзетуге көмектеседі. Қолданбаны жүктеп алыңыз.", "Хотите создать свой бот или сайт? Claude AI помогает придумывать идеи, писать код и исправлять ошибки. Скачайте приложение.", "Want to build your own bot or website? Claude AI helps with ideas, writing code and fixing bugs. Download the app."], ["Qidirilmoqda...", "Ізделуде...", "Идёт поиск...", "Searching..."], ["Yuklanmoqda...", "Жүктелуде...", "Загрузка...", "Loading..."], ["To'liq o'qish", "Толық оқу", "Читать полностью", "Read full article"], ["Maqola ochilmadi 😕", "Мақала ашылмады 😕", "Не удалось открыть статью 😕", "Could not open the article 😕"]];
@@ -1645,7 +1633,7 @@ var BG=[["Asl fon","#39ff88","rgba(8,20,16,.76)","rgba(2,10,8,.94)","#06241a,#02
 ["Aurora","#3dffb0","rgba(6,24,22,.74)","rgba(3,12,12,.94)","#0a6a5a,#031412"],
 ["Interstellar","#ffcf7a","rgba(24,18,12,.74)","rgba(12,9,6,.94)","#5a4a30,#0a0806"],
 ["Sharshara","#9fe8e0","rgba(6,20,22,.7)","rgba(3,12,14,.94)","#1d4a4a,#06121a"]];
-var IC={home:"🚀",search:"🔭",quiz:"⏳",set:"🛰️",me:"👨‍🚀"},keep={};
+var IC={home:"🚀",search:"🔭",fx:"💱",alpha:"🌠",top:"🏆",tool:"🧰",quiz:"⏳",set:"🛰️",me:"👨‍🚀"},keep={};
 var nb=document.querySelectorAll("nav button[data-p]");
 nb.forEach(function(b){keep[b.dataset.p]=b.querySelector("i").innerHTML});
 var grid=document.getElementById("bgg");
@@ -1662,7 +1650,7 @@ if(!noSave){LS.s("bg",v);try{Telegram.WebApp.CloudStorage.setItem("bg",String(v)
 root.style.setProperty("--pr",g[1]);root.style.setProperty("--bd",g[1]+"47");root.style.setProperty("--card",g[2]);root.style.setProperty("--nav",g[3]);root.style.setProperty("--g1",g[4].split(",")[0]);
 document.querySelectorAll(".dot").forEach(function(x){x.classList.remove("sel")});
 grid.querySelectorAll(".bgc").forEach(function(b,i){b.classList.toggle("on",i===v)});
-nb.forEach(function(b){b.querySelector("i").innerHTML=v===7?'<span style="font-size:22px;line-height:1">'+IC[b.dataset.p]+'</span>':keep[b.dataset.p]});
+nb.forEach(function(b){b.querySelector("i").innerHTML=(v===7&&IC[b.dataset.p])?'<span style="font-size:22px;line-height:1">'+IC[b.dataset.p]+'</span>':keep[b.dataset.p]});
 fon.style.display=(v>=1&&v<=6)?"block":"none";vid.style.display=v===7?"block":"none";sky.style.display=(v===0||v===7)?"block":"none";
 if(v>=1&&v<=6)FON.set(v-1);else FON.stop();
 if(v===7){if(!vid.getAttribute("src"))setSrc();play()}else{vid.pause();vid.classList.remove("pl")}
@@ -1755,7 +1743,7 @@ window.WFset=set;try{if(localStorage.getItem("bg")==="8")set(true)}catch(e){}
 x.save();x.scale(1,.28);for(var i=0;i<6;i++){x.lineWidth=S*.035;x.strokeStyle="rgba(255,"+(140+i*20)+","+(50+i*28)+","+(.7-i*.09)+")";x.beginPath();var a=t*(1.6-i*.18);x.arc(0,0,S*(.16+i*.055),a,a+4.4);x.stroke()}x.restore();
 var g=x.createRadialGradient(0,0,0,0,0,S*.2);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.35,"rgba(170,205,255,.7)");g.addColorStop(1,"rgba(80,120,255,0)");x.fillStyle=g;x.beginPath();x.arc(0,0,S*.2,0,7);x.fill();x.restore()})()});
 })();</script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a4da0fca1c00bf76',t:'MTc5MjUyMDY5MA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><style id="v3css">
+<style id="v3css">
 /* ===== V3: YANGI MENYU + ALFA DIZAYNI ===== */
 :root{--a1:#39ff88;--a2:#6ee7ff;--a3:#8a5cff}
 /* --- Pastki dock --- */
@@ -15942,7 +15930,7 @@ ui();
 (() => {
   const $ = id => document.getElementById(id);
   const home = $("ap-home"), view = $("ap-view"), q = $("tl-q"), none = $("tl-none");
-  const T = {lens:["Google Lens","lens"], qr:["QR","qr"], typing:["Tez yozish","games"], react:["Reaksiya","react"], iq:["AI IQ test","iq"], ailens:["AI Lens","ailens"], kx:["Tugma reaksiyasi","kx"], tr:["Tarjimon","tr"], fc:["Fokus","fc"], teach:["Ustoz Alina","teach"]};
+  const T = {lens:["Google Lens","lens"], qr:["QR","qr"], typing:["Tez yozish","games"], react:["Reaksiya","react"], iq:["AI IQ test","iq"], ailens:["AI Lens","ailens"], kx:["Tugma reaksiyasi","kx"], tr:["Tarjimon","tr"], fc:["Fokus","fc"], teach:["Ustoz Alina","teach"], mkt:["Online bozor","mkt"], wk:["Haftalik tahlil","wk"]};
   function openApp(k) {
     const [title, pane] = T[k];
     home.hidden = true; view.hidden = false; $("ap-title").textContent = title;
@@ -15960,6 +15948,103 @@ ui();
     document.querySelectorAll("#ap-grid .ap").forEach(a => { const ok = !s || (a.dataset.k + " " + a.textContent).toLowerCase().replace(/[‘’ʻ`]/g, "'").includes(s); a.hidden = !ok; if (ok) n++; });
     none.hidden = n > 0;
   });
+})();
+</script>
+<style id="bozor-css">
+.mk h2{margin:.2em 0}.mk .sub{color:var(--sub);font-size:.85rem;margin:0 0 6px}
+.mk-g{margin:16px 0 8px;text-align:left;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.mk-s{display:flex;gap:8px;margin:12px 0 8px}
+.mk-s input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid var(--bd);background:rgba(0,0,0,.3);color:var(--tx);font:inherit;text-transform:none;outline:none}
+.mk-s input:focus{border-color:var(--pr)}
+.mk-ch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.mk-ch button{padding:7px 13px;border-radius:999px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);font:600 .8rem system-ui;text-transform:none;cursor:pointer}
+.mk-ch button:active{transform:scale(.95)}
+.mk-st{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mk-sb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.05);color:var(--tx);text-align:left;text-transform:none;cursor:pointer;font:inherit}
+.mk-sb:active{transform:scale(.97)}.mk-sb:hover{border-color:var(--pr)}
+.mk-sb i{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-style:normal;font-size:20px;background:var(--c);margin-bottom:4px}
+.mk-sb b{font-size:.92rem}.mk-sb small{color:var(--sub);font-size:.72rem;line-height:1.3}
+.mk-r{display:flex;align-items:center;gap:8px;padding:10px 12px;margin:7px 0;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.05);text-align:left}
+.mk-n{flex:1;min-width:0;overflow-wrap:anywhere}.mk-n b{display:block;font-size:.92rem}.mk-n small{color:var(--sub);font-size:.75rem}
+.mk-r .btn{padding:7px 12px;font-size:.8rem}
+.mk-sum{margin:12px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.05);text-align:left;line-height:1.65;font-size:.92rem}
+.mk-bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin:12px 0 4px;padding:0 4px}
+.mk-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.7rem;color:var(--sub)}
+.mk-bars i{display:block;width:100%;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--pr),rgba(255,255,255,.15))}
+.mk-bars div.t span{color:var(--pr);font-weight:700}
+.mk-up{color:#39ff88}.mk-dn{color:#ff5064}
+.mk-dis{margin-top:12px;font-size:.7rem;color:var(--sub);text-align:center;line-height:1.4}
+</style>
+<script id="bozor-script">
+(() => {
+const $ = id => document.getElementById(id);
+const ST = [
+  {id:"uzum", n:"Uzum Market", e:"🟣", c:"#6c2bd9", d:"Tovarlar va tez yetkazish", h:"https://uzum.uz/", u:q => "https://uzum.uz/uz/search?query=" + encodeURIComponent(q)},
+  {id:"olx", n:"OLX", e:"📢", c:"#0a7d7d", d:"E’lonlar, yangi va ishlatilgan", h:"https://www.olx.uz/", u:q => "https://www.olx.uz/list/q-" + encodeURIComponent(q.trim().replace(/\s+/g, "-")) + "/"},
+  {id:"asaxiy", n:"Asaxiy", e:"🛍️", c:"#e53935", d:"Texnika, kitob, kiyim", h:"https://asaxiy.uz/", u:q => "https://asaxiy.uz/uz/product?key=" + encodeURIComponent(q)},
+  {id:"texnomart", n:"Texnomart", e:"🔌", c:"#f9a825", d:"Maishiy texnika va elektronika", h:"https://texnomart.uz/", u:q => "https://texnomart.uz/uz/search/?q=" + encodeURIComponent(q)},
+  {id:"ali", n:"AliExpress", e:"📦", c:"#e64a19", d:"Xorijdan arzon tovarlar", h:"https://www.aliexpress.com/", u:q => "https://www.aliexpress.com/wholesale?SearchText=" + encodeURIComponent(q)},
+  {id:"temu", n:"Temu", e:"🎁", c:"#ff6d00", d:"Chegirmalar va arzon narxlar", h:"https://www.temu.com/", u:q => "https://www.temu.com/search_result.html?search_key=" + encodeURIComponent(q)}
+];
+const CH = [["📱","Telefon","smartfon"],["💻","Noutbuk","noutbuk"],["🎧","Quloqchin","quloqchin"],["👟","Kiyim-oyoq","krossovka"],["🏠","Maishiy texnika","maishiy texnika"],["🔥","Chegirma","chegirma"]];
+const DN = ["Yak","Dush","Sesh","Chor","Pay","Jum","Shan"];
+const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : d; } catch (e) { return d; } };
+const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const log = (y, s, q) => { const cut = Date.now() - 14 * 864e5; wr("bz_log", rd("bz_log", []).concat([{t:Date.now(), y, s, q:q || ""}]).filter(x => x.t > cut).slice(-600)); };
+function go(url) {
+  try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.openLink) { Telegram.WebApp.openLink(url); return; } } catch (e) {}
+  window.open(url, "_blank", "noopener");
+}
+let QV = "";
+function viewMkt() {
+  const box = $("bz-mkt"), F = rd("bz_fav", []);
+  box.innerHTML = '<div class="card nx mk"><h2>🛒 Online bozor</h2><p class="sub">Mahsulot nomini yozing va do‘konni tanlang</p>' +
+    '<div class="mk-s"><input id="mk-q" type="search" placeholder="Masalan: iPhone 15, krossovka…" autocomplete="off" value="' + esc(QV) + '"><button class="btn g" id="mk-fv" type="button" aria-label="Saqlash">⭐</button></div>' +
+    '<div class="mk-ch">' + CH.map((c, i) => '<button type="button" data-c="' + i + '">' + c[0] + ' ' + c[1] + '</button>').join("") + '</div>' +
+    '<div class="mk-g">Do‘konlar</div><div class="mk-st">' + ST.map(s => '<button type="button" class="mk-sb" data-s="' + s.id + '"><i style="--c:' + s.c + '">' + s.e + '</i><b>' + s.n + '</b><small>' + s.d + '</small></button>').join("") + '</div>' +
+    (F.length ? '<div class="mk-g">Sevimli qidiruvlar</div>' + F.map((f, i) => '<div class="mk-r"><div class="mk-n"><b>' + esc(f) + '</b></div><button class="btn g" data-u="' + i + '" type="button">Tanlash</button><button class="btn g" data-x="' + i + '" type="button" aria-label="O‘chirish">✕</button></div>').join("") : "") +
+    '<div class="mk-dis">Tugma do‘konning o‘z saytida qidiruvni ochadi. Narx va aksiyalarni do‘kon saytida ko‘rasiz.</div></div>';
+  const inp = $("mk-q");
+  inp.oninput = () => { QV = inp.value; };
+  inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); };
+  box.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.c != null) { QV = CH[+b.dataset.c][2]; inp.value = QV; return; }
+    if (b.dataset.s) { const s = ST.find(x => x.id === b.dataset.s), q = inp.value.trim(); log(q ? "search" : "open", s.id, q); go(q ? s.u(q) : s.h); return; }
+    if (b.id === "mk-fv") { const q = inp.value.trim(); if (!q) { inp.focus(); return; } const f = rd("bz_fav", []).filter(x => x.toLowerCase() !== q.toLowerCase()); f.unshift(q); wr("bz_fav", f.slice(0, 12)); QV = q; viewMkt(); return; }
+    if (b.dataset.u != null) { QV = rd("bz_fav", [])[+b.dataset.u] || ""; viewMkt(); return; }
+    if (b.dataset.x != null) { const f = rd("bz_fav", []); f.splice(+b.dataset.x, 1); wr("bz_fav", f); QV = inp.value; viewMkt(); }
+  };
+}
+function top(arr, n) {
+  const m = {}; arr.forEach(x => { m[x] = (m[x] || 0) + 1; });
+  return Object.keys(m).sort((a, b) => m[b] - m[a]).slice(0, n).map(k => [k, m[k]]);
+}
+function viewWk() {
+  const box = $("bz-wk"), L = rd("bz_log", []), d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const day0 = d0.getTime(), wk = L.filter(x => x.t >= day0 - 6 * 864e5), pw = L.filter(x => x.t >= day0 - 13 * 864e5 && x.t < day0 - 6 * 864e5);
+  let h = '<div class="card nx mk"><h2>📈 Haftalik tahlil</h2><p class="sub">Online bozordagi faolligingiz — oxirgi 7 kun</p>';
+  if (!wk.length) {
+    box.innerHTML = h + '<div class="mk-sum">Bu hafta hali faollik yo‘q. Online bozorda biror narsa qidirib ko‘ring — natijalar shu yerda chiqadi 🛒</div></div>';
+    return;
+  }
+  const days = [0,1,2,3,4,5,6].map(i => { const st = day0 - (6 - i) * 864e5; return {l: DN[new Date(st).getDay()], n: wk.filter(x => x.t >= st && x.t < st + 864e5).length, today: i === 6}; });
+  const mx = Math.max(...days.map(x => x.n)) || 1, best = days.reduce((a, b) => b.n > a.n ? b : a);
+  const searches = wk.filter(x => x.y === "search").length, qs = wk.map(x => x.q.trim().toLowerCase()).filter(Boolean);
+  const ts = top(wk.map(x => x.s), 1)[0], sn = ts && ST.find(x => x.id === ts[0]), tq = top(qs, 3);
+  let cmp = "";
+  if (pw.length) { const d = Math.round((wk.length / pw.length - 1) * 100); cmp = d === 0 ? "O‘tgan haftadek." : '<span class="' + (d > 0 ? "mk-up" : "mk-dn") + '">' + (d > 0 ? "+" : "") + d + '%</span> o‘tgan haftaga nisbatan.'; }
+  h += '<div class="mk-sum">Bu hafta <b>' + wk.length + '</b> marta do‘kon ochdingiz, <b>' + searches + '</b> ta qidiruv qildingiz, <b>' + new Set(qs).size + '</b> xil mahsulot izladingiz. ' + cmp +
+    '<br>📅 Eng faol kun: <b>' + best.l + '</b> (' + best.n + ').' + (sn ? '<br>🏪 Eng ko‘p ochilgan do‘kon: <b>' + sn.n + '</b> (' + ts[1] + ').' : '') +
+    (tq.length ? '<br>🔎 Ko‘p izlanganlar: ' + tq.map(x => '<b>' + esc(x[0]) + '</b>').join(", ") + '.' : '') + '</div>' +
+    '<div class="mk-g">Kunlik faollik</div><div class="mk-bars">' + days.map(x => '<div' + (x.today ? ' class="t"' : '') + '><span>' + x.n + '</span><i style="height:' + Math.round(x.n / mx * 80) + '%"></i>' + x.l + '</div>').join("") + '</div>' +
+    '<button class="btn g" id="mk-clr" type="button" style="margin-top:14px">🗑️ Tarixni tozalash</button>' +
+    '<div class="mk-dis">Bu tahlil faqat shu qurilmada saqlanadi.</div></div>';
+  box.innerHTML = h;
+  $("mk-clr").onclick = () => { wr("bz_log", []); viewWk(); };
+}
+$("ap-grid").addEventListener("click", e => { const b = e.target.closest(".ap"); if (!b) return; if (b.dataset.open === "mkt") viewMkt(); else if (b.dataset.open === "wk") viewWk(); });
 })();
 </script>
 <script id="quasar-alpha-integration">
